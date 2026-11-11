@@ -49,7 +49,6 @@ What a good answer looks like:
 - The results can be explained and debugged: someone working on it can tell why a pick was chosen.
 
 What hasn't worked before:
-- Asking people to describe their mood on abstract numeric scales (for example, "quiet ↔ lively" sliders) felt unnatural, and the matching built on those scales was fragile.
 - Asking a lot of questions before showing anything defeated the point.
 - Logic duplicated in several places drifted apart and produced quietly wrong results.
 
@@ -68,21 +67,18 @@ What hasn't worked before:
 - Memory: what you've been shown, saved or done, and a light "Did you go?" check-in afterward to learn from.
 - A short "save for later" list (deliberately small).
 - Sharing a suggestion with a friend.
-- Installable on a phone home screen, with reasonable behavior offline.
 
 ### Nice to have (the fun layer)
 - Short itineraries for longer windows (two or three picks that work well in sequence).
 - Group decisions, where several people narrow down the options together.
 - Seasonal and "live" moments ("the lake froze last night", "lilacs are peaking this week").
-- A personal map or "passport" of places you've been.
-- Multiple cities and a travel mode.
-- Calendar awareness (knows when you're free).
+- A personal map or "passport" of places you've been 
 
 ## 6. Content and data needs
 
 The product depends on content quality. It needs:
 
-- **A curated set of places** (roughly 150 to 200 for Madison as a target), each with:
+- **A curated set of places** (roughly 200+ for Madison as a target), each with:
   - name, category, neighborhood, location
   - a **story** (2–3 sentences: what makes it distinct and why it matters)
   - a **nudge** (2–3 sentences: specific, insider-level advice for doing it well)
@@ -90,12 +86,7 @@ The product depends on content quality. It needs:
   - whatever descriptive attributes the matching approach needs (left open on purpose)
 - **A stream of local events** from a few reliable public sources, filtered so that only events worth recommending get through.
 - **Live context:** weather forecast, sunrise and sunset, and possibly local conditions such as beach closures, ice rinks and bike share.
-- **A way to keep data fresh and trustworthy.** Hours, closures and events change. Data that can't be trusted shouldn't be shown as if it can.
-- **A way for the owner to add or edit places easily** while keeping the editorial bar high.
-
-Material from the previous attempt that can be reused, with care:
-- Draft stories and nudges in the house voice (`content-drafts/`, `discover-madison-places.csv`). The writing is the most valuable part. The structured fields in that data, especially hours, are often placeholders and **shouldn't be trusted**.
-- The voice guidelines in `CONTENT_EXPANSION_PLAN.md` ("Content Quality Standards").
+- **A way to keep data fresh and trustworthy.** Hours, closures and events change. Data that can't be trusted shouldn't be shown as if it 
 
 ## 7. Practical needs and constraints
 
