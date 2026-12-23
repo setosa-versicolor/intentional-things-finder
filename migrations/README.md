@@ -44,3 +44,13 @@ migrations applied under the old names.
 The recommendations API reads `seasons` and `best_times` straight from the
 `places` table, so seasonal filtering works without changing the
 `activities` view. It only needs `008_add_seasonal_filtering.sql` applied.
+
+## Row-level security (December 2026)
+
+`012_enable_row_level_security.sql` turns on row-level security for every app
+table, with no policies. On Supabase this shuts Supabase's public web API out
+of these tables; the app is unaffected because it connects to Postgres
+directly as the tables' owner. Any new table should get
+`ALTER TABLE ... ENABLE ROW LEVEL SECURITY;` in the migration that creates it,
+and a migration that recreates the `activities` view should end with
+`ALTER VIEW activities SET (security_invoker = true);`.

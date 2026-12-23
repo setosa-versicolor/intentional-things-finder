@@ -33,6 +33,12 @@ const hasTable = (table) => async (db) => {
   return rows[0].present;
 };
 
+const hasRowLevelSecurity = (table) => async (db) => {
+  if (!(await hasTable(table)(db))) return false;
+  const { rows } = await db.query('SELECT relrowsecurity FROM pg_class WHERE oid = $1::regclass', [table]);
+  return rows[0].relrowsecurity === true;
+};
+
 const viewDefinitionMatches = (pattern) => async (db) => {
   if (!(await hasTable('activities')(db))) return false;
   const { rows } = await db.query("SELECT pg_get_viewdef('activities'::regclass) AS def");
@@ -57,6 +63,7 @@ export const DETECTORS = {
   '009_add_more_seasonal_restrictions.sql': hasColumn('places', 'seasons'),
   '010_keep_running_events_in_view.sql': viewDefinitionMatches(/coalesce\(\s*e\.end_time/i),
   '011_add_event_triage.sql': hasColumn('events', 'triage'),
+  '012_enable_row_level_security.sql': hasRowLevelSecurity('places'),
 };
 
 export function listMigrations(dir = MIGRATIONS_DIR) {
